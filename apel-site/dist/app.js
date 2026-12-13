@@ -1,5 +1,5 @@
 const projects=[
-["classic-framed-kitchen-worktop","kitchen","מטבח כפרי עם משטח עבודה ארוך","חזיתות מסגרת, זכוכית מעוטרת ופרקט עץ"],
+["classic-framed-kitchen-worktop","kitchen","מטבח כפרי עם אי עץ בשעות הערב","חזיתות מסגרת, סלסלות אחסון ותאורה תלויה"],
 ["classic-kitchen-oak-island","kitchen","אי עץ במטבח כפרי","משטח עץ טבעי וסלסלות אחסון משולבות"],
 ["dark-kitchen-oak-bar-wide","kitchen","מטבח כהה עם דלפק עץ","מבט רחב על הארונות והדלפק"],
 ["dark-kitchen-oak-bar-tall","kitchen","דלפק עץ ומטבח כהה","מבט נוסף על הדלפק וקיר הארונות"],
@@ -67,7 +67,7 @@ const projects=[
 ["IMG-20250703-WA0023(1)","storage","פינת כניסה עם מראה מוארת","חיפוי עץ וקונסולה מרחפת"],
 ["entry-mirror-soft-light","storage","קונסולה מרחפת ומראה מוארת","תאורה היקפית עדינה ונגרות בגוון חם"],
 ];
-const asset=p=>'assets/'+encodeURIComponent(({'photo-222532-final':'photo-222532-even-light-cropped','photo-222551-final':'photo-222551-even-light','IMG-20260225-WA0134':'kitchen-vitrines-taj-mahal-clean','photo-222736':'kitchen-tv-fluted-clean','IMG-20260403-WA0002':'kitchen-natural-green-view','IMG-20260326-WA0037':'gold-kitchen-stools-pendants'})[p[0]]||p[0])+'.webp?v='+(p[0]==='marble-kitchen-tall-vitrine'?'vitrine-crop':'project-sections');let visible=projects,photoIndex=0;const gallery=document.querySelector('#gallery'),viewer=document.querySelector('#viewer');
+const asset=p=>'assets/'+encodeURIComponent(({'photo-222532-final':'photo-222532-even-light-cropped','photo-222551-final':'photo-222551-even-light','IMG-20260225-WA0134':'kitchen-vitrines-taj-mahal-clean','photo-222736':'kitchen-tv-fluted-clean','IMG-20260403-WA0002':'kitchen-natural-green-view','IMG-20260326-WA0037':'gold-kitchen-stools-pendants'})[p[0]]||p[0])+'.webp?v='+(p[0]==='marble-kitchen-tall-vitrine'?'vitrine-crop':p[0].startsWith('classic-')?'country-kitchen':'project-sections');let visible=projects,photoIndex=0;const gallery=document.querySelector('#gallery'),viewer=document.querySelector('#viewer');
 function showPhoto(i){photoIndex=(i+visible.length)%visible.length;const p=visible[photoIndex];document.querySelector('#full-photo').src=asset(p);document.querySelector('#full-photo').alt=p[2];document.querySelector('#photo-title').textContent=p[2];}
 const galleryGroups = [
   ['מטבח כפרי עם אי עץ', ['classic-framed-kitchen-worktop', 'classic-kitchen-oak-island']],
